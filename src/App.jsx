@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
   motion, AnimatePresence, useInView, useScroll, useTransform, useReducedMotion,
+  useMotionValue, useSpring,
 } from 'framer-motion';
 import { Menu, X, Sun, Moon, Github, Linkedin, Mail } from 'lucide-react';
 
@@ -54,17 +55,33 @@ const GlobalStyles = () => (
     @keyframes blink { 50% { opacity:0; } }
 
     /* Warm animated aurora — sits behind content on the dark panels */
-    .aurora { position:absolute; inset:-25% -12%; z-index:0; pointer-events:none;
+    .aurora { position:absolute; inset:-30% -14%; z-index:0; pointer-events:none;
       background:
-        radial-gradient(38% 44% at 78% 26%, rgba(201,154,99,.60), transparent 70%),
-        radial-gradient(44% 50% at 88% 82%, rgba(110,140,116,.42), transparent 72%),
-        radial-gradient(34% 42% at 24% 88%, rgba(216,176,122,.34), transparent 70%);
-      filter:blur(28px); opacity:.85;
-      animation:auroraDrift 20s ease-in-out infinite alternate; }
+        radial-gradient(42% 48% at 80% 22%, rgba(201,154,99,.58), transparent 76%),
+        radial-gradient(48% 54% at 90% 86%, rgba(112,142,118,.4), transparent 78%),
+        radial-gradient(34% 42% at 20% 92%, rgba(216,176,122,.32), transparent 76%);
+      filter:blur(44px);
+      animation:auroraDrift 22s ease-in-out infinite alternate, auroraGlow 11s ease-in-out infinite; }
     @keyframes auroraDrift {
       0%   { transform:translate3d(-2%,-1%,0) scale(1); }
-      100% { transform:translate3d(3%,2.5%,0) scale(1.14); }
+      100% { transform:translate3d(3%,2.5%,0) scale(1.12); }
     }
+    @keyframes auroraGlow { 0%,100% { opacity:.6; } 50% { opacity:.85; } }
+
+    /* Floating glowing particles (hero) */
+    .particle { position:absolute; border-radius:9999px; background:var(--accent-on-panel);
+      box-shadow:0 0 8px 2px rgba(214,172,122,.55); opacity:0; will-change:transform,opacity;
+      animation-name:floatParticle; animation-timing-function:ease-in-out; animation-iteration-count:infinite; }
+    @keyframes floatParticle {
+      0%   { transform:translate3d(0,14px,0); opacity:0; }
+      20%  { opacity:.75; }
+      55%  { transform:translate3d(var(--drift,0px),-22px,0); opacity:.95; }
+      80%  { opacity:.4; }
+      100% { transform:translate3d(0,-48px,0); opacity:0; }
+    }
+
+    /* Logo cursor hides the native pointer on fine-pointer devices */
+    .logo-cursor-on, .logo-cursor-on * { cursor:none !important; }
 
     /* Faint logo watermark filling generous whitespace (decorative) */
     .watermark { position:absolute; pointer-events:none; z-index:0; user-select:none;
@@ -218,6 +235,15 @@ const PROJECTS = [
     metrics: ['95% reliability', '40% lower latency', 'Team of 8'],
     tags: ['Python', 'YOLOv8', 'Computer Vision'],
     proprietary: true,
+  },
+  {
+    title: 'CaseFlow',
+    role: 'Full-Stack · AI · Gov-tech',
+    preview: 'caseflow',
+    desc: 'A human-in-the-loop system for Virginia SNAP casework. Claude reads the paperwork and extracts each field with a verified source quote; a deterministic rules engine makes the eligibility decision — cited line-by-line to 7 CFR and the VDSS manual — and a Benefit Programs Specialist approves. AI works only at the unstructured edges; code decides. Every action is an immutable event in an append-only audit trail, and notices are generated in English and Spanish.',
+    metrics: ['Human-in-the-loop', 'Fully cited & auditable', 'EN + ES notices'],
+    tags: ['TypeScript', 'React', 'Anthropic SDK'],
+    github: 'https://github.com/kenzyi2024/caseflow',
   },
   {
     title: 'BookNook',
@@ -488,6 +514,52 @@ const ProjectPreview = ({ kind }) => {
           <motion.rect x="0" width="320" height="2" fill="var(--accent)" opacity="0.6"
             animate={{ y: [10, 190, 10] }} transition={{ duration: 4, repeat: Infinity, ease: 'linear' }} />
           <text x="12" y="188" fontFamily="monospace" fontSize="9" fill="#e8f0e8">confidence gating · reliability 95%</text>
+        </svg>
+      </Frame>
+    );
+  }
+  if (kind === 'caseflow') {
+    return (
+      <Frame url="caseflow · human-in-the-loop">
+        <svg viewBox="0 0 320 200" className="w-full h-full" style={{ background: '#1b241e' }} preserveAspectRatio="xMidYMid slice" role="img" aria-label="CaseFlow — AI reads the paperwork, code makes the cited decision, a specialist approves">
+          <defs>
+            <radialGradient id="cfLift" cx="50%" cy="42%" r="62%">
+              <stop offset="0%" stopColor="#3a4f44" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#3a4f44" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="320" height="200" fill="url(#cfLift)" />
+          {/* document — AI reads the paperwork */}
+          <rect x="20" y="26" width="118" height="150" rx="6" fill="#131a15" stroke="#2E4035" strokeWidth="1" />
+          <rect x="30" y="36" width="54" height="6" rx="3" fill="#B8B8AA" opacity="0.65" />
+          {[0, 1, 3, 4, 5].map((i) => (
+            <rect key={i} x="30" y={52 + i * 14} width={i === 4 ? 66 : 98} height="4" rx="2" fill="#8A9A8E" opacity="0.38" />
+          ))}
+          {/* extracted + verified field */}
+          <rect x="27" y="92" width="104" height="13" rx="2" fill="#C19A6B" opacity="0.28" />
+          <rect x="30" y="95.5" width="80" height="5" rx="2.5" fill="#D8B482" />
+          <circle cx="126" cy="98.5" r="7" fill="#1b241e" stroke="#C19A6B" strokeWidth="1.5" />
+          <path d="M122.5 98.5 l2.5 2.5 l4.5 -5" fill="none" stroke="#D8B482" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <motion.rect x="20" width="118" height="2" fill="#C19A6B" opacity="0.5"
+            animate={{ y: [30, 170, 30] }} transition={{ duration: 4.8, repeat: Infinity, ease: 'linear' }} />
+          {/* flow arrow */}
+          <path d="M146 101 h22 m-7 -5 l7 5 l-7 5" fill="none" stroke="#8A9A8E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          {/* decision — code decides, cited to policy */}
+          <rect x="176" y="38" width="124" height="124" rx="6" fill="#131a15" stroke="#2E4035" strokeWidth="1" />
+          <text x="188" y="58" fontFamily="monospace" fontSize="7" fill="#B8B8AA" letterSpacing="0.5">SNAP · ELIGIBLE</text>
+          <text x="188" y="90" fontFamily="monospace" fontWeight="700" fontSize="26" fill="#F3E5D0">$199</text>
+          <text x="249" y="90" fontFamily="monospace" fontSize="9" fill="#B8B8AA">/mo</text>
+          <text x="188" y="108" fontFamily="monospace" fontSize="6.5" fill="#8A9A8E">cited · 7 CFR 273.9</text>
+          <text x="188" y="118" fontFamily="monospace" fontSize="6.5" fill="#8A9A8E">VDSS Manual Pt. X</text>
+          <rect x="188" y="130" width="86" height="18" rx="3" fill="#C19A6B" />
+          <path d="M196 139 l2.5 2.5 l4.5 -5.5" fill="none" stroke="#1c130a" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+          <text x="207" y="142" fontFamily="monospace" fontSize="7" fontWeight="700" fill="#1c130a">BPS APPROVES</text>
+          {/* audit trail */}
+          <text x="20" y="190" fontFamily="monospace" fontSize="6.5" fill="#8A9A8E">audit</text>
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <circle key={i} cx={48 + i * 9} cy="187.5" r="2.4" fill={['#C19A6B', '#8A9A8E', '#F3E5D0', '#C19A6B', '#8A9A8E', '#C19A6B'][i]} />
+          ))}
+          <text x="214" y="190" fontFamily="monospace" fontSize="6.5" fill="#8A9A8E">immutable log</text>
         </svg>
       </Frame>
     );
@@ -1018,6 +1090,69 @@ const InteriorBackground = ({ progress, dark, reduce }) => {
   );
 };
 
+/* Floating glowing particles for the hero */
+const Particles = ({ count = 20 }) => {
+  const reduce = useReducedMotion();
+  const [items] = useState(() =>
+    Array.from({ length: count }, () => ({
+      left: Math.random() * 100,
+      top: Math.random() * 100,
+      size: 2 + Math.random() * 4,
+      dur: 7 + Math.random() * 9,
+      delay: Math.random() * 9,
+      drift: Math.round(Math.random() * 44 - 22),
+    }))
+  );
+  if (reduce) return null;
+  return (
+    <div aria-hidden="true" className="absolute inset-0 z-[1] overflow-hidden pointer-events-none">
+      {items.map((p, i) => (
+        <span key={i} className="particle" style={{
+          left: `${p.left}%`, top: `${p.top}%`, width: p.size, height: p.size,
+          animationDuration: `${p.dur}s`, animationDelay: `${p.delay}s`, '--drift': `${p.drift}px`,
+        }} />
+      ))}
+    </div>
+  );
+};
+
+/* Custom cursor — a glowing particle (matching the hero) that trails the pointer (fine pointers only) */
+const GlowCursor = () => {
+  const x = useMotionValue(-100);
+  const y = useMotionValue(-100);
+  const sx = useSpring(x, { stiffness: 520, damping: 40, mass: 0.4 });
+  const sy = useSpring(y, { stiffness: 520, damping: 40, mass: 0.4 });
+  const [hover, setHover] = useState(false);
+  const [on] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(pointer:fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+  useEffect(() => {
+    if (!on) return;
+    const move = e => { x.set(e.clientX); y.set(e.clientY); };
+    const over = e => setHover(!!(e.target.closest && e.target.closest('a,button,input,textarea,[data-cursor]')));
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseover', over);
+    document.body.classList.add('logo-cursor-on');
+    return () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseover', over);
+      document.body.classList.remove('logo-cursor-on');
+    };
+  }, [on, x, y]);
+  if (!on) return null;
+  return (
+    <motion.div className="fixed top-0 left-0 z-[100] pointer-events-none" style={{ x: sx, y: sy }} aria-hidden="true">
+      <motion.div className="rounded-full" style={{
+        width: 13, height: 13, marginLeft: -6.5, marginTop: -6.5, background: 'var(--accent)',
+        boxShadow: '0 0 8px 2px var(--accent), 0 0 20px 7px rgba(201,154,99,.4)',
+      }}
+        animate={{ scale: hover ? 2.4 : 1, opacity: hover ? 1 : 0.9 }}
+        transition={{ scale: { type: 'spring', stiffness: 300, damping: 18 }, opacity: { duration: 0.2 } }} />
+    </motion.div>
+  );
+};
+
 /* ============================================================
    APP
    ============================================================ */
@@ -1057,6 +1192,7 @@ export default function App() {
     <div className="grain relative min-h-screen overflow-x-hidden" style={{ color: 'var(--ink)' }}>
       <GlobalStyles />
       <InteriorBackground key={theme} progress={scrollYProgress} dark={theme === 'dark'} reduce={reduce} />
+      <GlowCursor />
 
       <Nav theme={theme} toggleTheme={toggleTheme} onOpenMenu={() => setMenuOpen(true)}
         scrolled={scrolled} overDark={overDark} />
@@ -1066,6 +1202,7 @@ export default function App() {
       <header id="top" ref={heroRef} className="relative min-h-screen flex flex-col overflow-hidden"
         style={{ background: 'var(--panel)', color: 'var(--on-panel)' }}>
         <div className="aurora" aria-hidden="true" />
+        <Particles count={22} />
 
         <motion.div style={{ y: heroY }} className="relative z-10 flex-1 flex items-center">
           <Container className="w-full pt-28 pb-16">
@@ -1343,8 +1480,10 @@ export default function App() {
       {/* ── CONTACT / BACK COVER ─────────────────────────── */}
       <footer id="contact" className="relative overflow-hidden pt-20 md:pt-32 pb-10" style={{ background: 'var(--panel)', color: 'var(--on-panel)' }}>
         <div className="aurora" aria-hidden="true" style={{ opacity: 0.7 }} />
-        <GhostType color="var(--on-panel)" opacity={0.06} rotate={-3}
-          className="hidden md:block italic text-[9rem] lg:text-[15rem] -left-3 bottom-6">Kenzy</GhostType>
+        <Particles count={16} />
+        <img src={logoImg} alt="" aria-hidden="true"
+          className="pointer-events-none select-none absolute z-0 hidden md:block right-[-10%] bottom-[-21%] w-[42%] max-w-[520px]"
+          style={{ opacity: 0.1 }} />
         <Container className="relative z-10">
           <SectionHead index="07" label="Contact" light />
           <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-14 lg:gap-20">
