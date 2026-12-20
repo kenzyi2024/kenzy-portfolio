@@ -19,28 +19,34 @@ export const me = {
 
 const repo = name => `https://github.com/kenzyi2024/${name}`;
 
+// `line` is the hook and `story` says what it is and who it's for.
 // `painting` shows beside each project; `at` is the part of it in view. A project with
 // `employer` shows where it was made in place of the one-word description.
 export const projects = [
   {
-    id: 'falcon', name: 'Falcon', line: 'Computer vision that replaced manual telecom inspections.', fact: '95% reliability',
+    id: 'falcon', name: 'Falcon', line: 'It inspects what people used to check by hand.',
+    story: 'Inspecting telecom infrastructure used to mean people looking it over, piece by piece. Falcon studies the photos instead and marks what it finds. It also knows when to doubt itself: if a result isn’t clear enough to trust, it sets it aside instead of guessing.', fact: '95% reliability',
     employer: { name: 'Verizon', lines: ['AI Tech Fellow, leading a team of 8.', 'It’s internal, so there’s no public view.'] },
     painting: meadow, at: '50% 88%', cloth: '#6b1232', ink: '#f7dbe2', thread: '#a44a61',
   },
   {
-    id: 'caseflow', name: 'CaseFlow', line: 'AI reads the paperwork. Code decides. A person approves.', fact: 'Every decision cited', word: 'accountable',
+    id: 'caseflow', name: 'CaseFlow', line: 'AI reads the paperwork. A person makes the call.',
+    story: 'Behind every food assistance application is someone waiting, and a caseworker deep in paperwork. CaseFlow reads the pay stubs, checks them against wage records, and shows the rule behind every number, so the caseworker can decide with confidence. It’s a working demo modeled on Virginia’s SNAP program.', fact: 'Every decision cited', word: 'accountable',
     code: repo('caseflow'), painting: rosebushes, at: '30% 100%', cloth: '#d58198', ink: '#3f0a1e', thread: '#b85d78',
   },
   {
-    id: 'booknook', name: 'BookNook', line: 'A quiet place to search and read into 10,000+ books.', fact: '~60% fewer API calls', word: 'cosy',
+    id: 'booknook', name: 'BookNook', line: 'A cosy home for your reading life.',
+    story: 'Keep the books you’re reading, the lines you love and what you thought of them. Follow a motif, like water or mirrors, from page to page. Ask who’s who, and it only tells you as much as you’ve read. There’s a shelf to decorate, and soft sounds to read by.', fact: '~60% fewer API calls', word: 'cosy',
     live: 'https://book-tracker-ivory.vercel.app/', code: repo('BookNook'), painting: sunflowers, at: '50% 22%', cloth: '#4b4c2c', ink: '#f5edda', thread: '#777a45',
   },
   {
-    id: 'wildfire', name: 'Wildfire', line: 'Helps emergency managers see which fires need evacuations first.', fact: '12 to 72 hours ahead', word: 'urgent',
+    id: 'wildfire', name: 'Wildfire', line: 'Who needs to be warned first?',
+    story: 'When a wildfire starts, emergency managers have to answer that with very little to go on. This app looks at a fire’s first five hours and estimates how likely it is to threaten an evacuation zone over the next three days. I built it for the WiDS Global Datathon 2026.', fact: '12 to 72 hours ahead', word: 'urgent',
     live: 'https://wildfire-evac-app.streamlit.app/', code: repo('wildfire-evac-app'), painting: poppies, at: '50% 92%', cloth: '#a44a61', ink: '#fff0ea', thread: '#c9788b',
   },
   {
-    id: 'steve', name: 'Steve', line: 'Hand him a syllabus. He hands back a schedule.', fact: '~90%+ extraction accuracy', word: 'helpful',
+    id: 'steve', name: 'Steve', line: 'Feed him a syllabus. He’ll plan your semester.',
+    story: 'Steve is an 8-bit robot with a big appetite. Give him a PDF, a Word file or a photo of your syllabus, and he finds the assignments, exams and deadlines. Then he turns them into a calendar that syncs with Google or Outlook.', fact: '~90%+ extraction accuracy', word: 'helpful',
     live: 'https://study-buddy-steve.vercel.app/', code: repo('StudyBuddySteve'), painting: orchard, at: '50% 62%', cloth: '#c3b588', ink: '#2b2815', thread: '#9a8d5c',
   },
 ];

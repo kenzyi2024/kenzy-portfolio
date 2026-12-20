@@ -71,7 +71,8 @@ const About = () => (
     <div className="portrait paper"><div className="me"><img src={portrait} alt="Kenzy Ibrahim" loading="lazy" /></div></div>
     <div>
       <p className="say">I study computer science at George Mason and build software people actually use.</p>
-      <p>My roots are in design. I care how a thing feels as much as whether it works.</p>
+      <p>My roots are in design. I care how things feel as much as whether they work.</p>
+      <p>And I believe everything we make should carry a story: one that opens like a first page, keeps you wondering through the middle, and leaves you somewhere softer than where it found you.</p>
     </div>
     <ul className="study">
       {study.map(s => <li key={s.name}><b>{s.name}</b>{s.where}<br /><i>{s.when}</i></li>)}
@@ -81,19 +82,22 @@ const About = () => (
 
 // A paper sleeve; its painting slides out with the scroll
 function Project({ project: p, index }) {
-  const row = useRef(null);
+  const row = useRef(null), sleeve = useRef(null);
   const border = useMemo(() => cloths.border(p.thread, index), [p.thread, index]);
   const employer = useMemo(() => p.employer && cloths.employer(p.employer.name), [p.employer]);
   useScroll(() => {
-    const t = still ? 1 : clamp((window.innerHeight * .92 - row.current.getBoundingClientRect().top) / (window.innerHeight * .72));
+    const h = window.innerHeight, top = row.current.getBoundingClientRect().top;
+    // On a phone the card waits below the sleeve, so it only starts once the sleeve's foot is in view
+    const t = still ? 1 : window.innerWidth <= 800 ? clamp((h * .94 - top - sleeve.current.offsetHeight) / (h * .56)) : clamp((h * .92 - top) / (h * .72));
     row.current.style.setProperty('--p', t * t * (3 - 2 * t));
   });
   return (
     <article className="row" id={p.id} ref={row} style={{ '--bg': p.cloth, '--fg': p.ink }}>
-      <div className="sleeve paper" data-cloth>
+      <div className="sleeve paper" ref={sleeve} data-cloth>
         <div className="in paper" />
         <h3>{p.name}</h3>
-        <p>{p.line}</p>
+        <p className="hook">{p.line}</p>
+        <p className="story">{p.story}</p>
         <p className="f">{p.fact}</p>
         <div className="go">
           {p.live && <a href={p.live} {...away}>Open the app<span className="sr">, {p.name}</span></a>}
@@ -126,7 +130,8 @@ const Angelou = () => (
 );
 
 const Work = () => (
-  <section id="work" aria-label="Projects">
+  <section id="work">
+    <div className="chapter"><h2>Previous <i>work</i></h2><p>Five things I’ve made, and the story behind each one.</p></div>
     {projects.map((p, i) => <Fragment key={p.id}>{i === 3 && <Angelou />}<Project project={p} index={i} /></Fragment>)}
   </section>
 );
