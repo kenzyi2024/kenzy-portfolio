@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import BarTint from './BarTint';
 import Cursor from './Cursor';
 import Stitch from './Stitch';
 import useScroll from './lib/useScroll';
@@ -39,7 +40,7 @@ function TopBar() {
 }
 
 const Hero = () => (
-  <header id="top" data-cloth>
+  <header id="top" data-cloth data-bar="#8c8832">
     <img src={meadow} alt="Gustav Klimt’s flowering meadow" fetchPriority="high" />
     <div className="sheet paper" />
     <div className="sprays"><Stitch cloth={cloths.sprays} /></div>
@@ -144,7 +145,7 @@ function Project({ project: p, index }) {
 }
 
 const Angelou = () => (
-  <figure className="angelou paper" data-cloth>
+  <figure className="angelou paper" data-cloth data-bar="#6b1232">
     <div className="fl"><Stitch cloth={cloths.quoteRose} /></div>
     <blockquote>You can’t use up creativity. <i>The more you use, the more you have.</i></blockquote>
     <figcaption>Maya Angelou</figcaption>
@@ -159,7 +160,7 @@ const Work = () => (
 );
 
 const Grown = () => (
-  <section className="grow paper" id="grow">
+  <section className="grow paper" id="grow" data-bar="#4b4c2c">
     <h2>Where I’ve <i>grown</i></h2>
     <ol className="stem">
       <li className="plant" aria-hidden="true"><Stitch cloth={cloths.stem} /></li>
@@ -174,7 +175,7 @@ const Grown = () => (
 
 const lovesSewn = loves.map(l => ({ ...l, cloth: cloths.icon(l.icon) }));
 const Hands = () => (
-  <section className="hands paper">
+  <section className="hands paper" data-bar="#c3b588">
     <div>
       <h2>What I <i>work</i> with</h2>
       {skills.map(s => <p className="sk" key={s.group}><b>{s.group}</b>{s.items.join(', ')}</p>)}
@@ -189,7 +190,7 @@ const Hands = () => (
 );
 
 const Contact = () => (
-  <footer id="hello" data-cloth>
+  <footer id="hello" data-cloth data-bar="#a44a61" data-foot="#687a55">
     <img src={meadow} alt="" loading="lazy" />
     <div className="bye paper">
       <h2 className="hi" aria-label="Say hello"><Stitch cloth={cloths.sayHello} /></h2>
@@ -207,6 +208,7 @@ export default function App() {
       <main><Belief /><About /><Work /><Grown /><Hands /></main>
       <Contact />
       <Cursor />
+      <BarTint />
     </>
   );
 }
