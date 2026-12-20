@@ -45,7 +45,8 @@ export const sprays = {
   prepare: async () => {
     const r = await rose();
     return (c, w, h) => {
-      if (small()) { plant(c, r, w * .93, h * 1.04, h * .23, { rot: .12 }); plant(c, r, w * .3, h * 1.1, h * .19, { flip: -1, rot: -.2 }); return; }
+      // on narrow phones the job title runs nearly the full width, so the right rose stays below it too
+      if (small()) { plant(c, r, w * .93, h * (w < 370 ? 1.17 : 1.04), h * .23, { rot: .12 }); plant(c, r, w * .3, h * 1.125, h * .19, { flip: -1, rot: -.2 }); return; }
       const tall = Math.min(h, w * .6); // in squarer windows the width sets the size, so the roses never reach the words
       plant(c, r, w * (h > w ? .2 : .275), h + tall * .07, tall * .56, { flip: -1, rot: -.1 }); plant(c, r, w * .915, h + tall * .03, tall * .9, { rot: .07 }); if (h < w) plant(c, r, w * .69, h + tall * .14, tall * .4, { rot: .2 });
     };

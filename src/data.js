@@ -27,9 +27,9 @@ const repo = name => `https://github.com/kenzyi2024/${name}`;
 // in view, from 0 (left) to 1 (right). `employer` shows where the project was made.
 export const projects = [
   {
-    id: 'falcon', name: 'Falcon', line: 'It spots the nests, so crews know when to climb.',
-    story: 'Falcon is a vision model that finds birds and nests on cell towers and identifies the species. A dashboard shows the maintenance team which towers need a visit, and how sure it is of every sighting. Crews spend less time checking by hand, and they arrive knowing who’s living up there.', fact: '95% reliability',
-    employer: { name: 'Verizon', lines: ['AI Tech Fellow, leading a team of 8.', 'It’s internal, so there’s no public view.'] },
+    id: 'falcon', name: 'Falcon', line: 'It spots the nests so crews know when to climb.',
+    story: 'Falcon is a vision model that finds birds and nests on cell towers and identifies the species. A dashboard shows the maintenance team which towers need a visit and how sure the model is of each sighting. Crews spend less time checking by hand, and they know who’s living up there before they arrive.', fact: '95% reliability',
+    employer: { name: 'Verizon', lines: ['AI Tech Fellow, leading a team of 8.', 'It’s internal, so I can’t link to it.'] },
     scene: {
       picture: osprey, plate: true, alt: 'Watercolour of an osprey standing on a rock, framed in cross-stitch', credit: 'Ferdinand von Wright, Osprey. Example score.',
       marks: [box(.455, .05, .875, .94)], label: ['Osprey', '97% sure'], spot: { right: '4%', top: '13%' },
@@ -37,8 +37,8 @@ export const projects = [
     cloth: '#6b1232', ink: '#f7dbe2', thread: '#a44a61', pink: '#f2a7bb',
   },
   {
-    id: 'caseflow', name: 'CaseFlow', line: 'AI reads the paperwork. A person makes the call.',
-    story: 'Behind every food assistance application is someone waiting, and a caseworker deep in paperwork. CaseFlow reads the pay stubs, checks them against wage records, and shows the rule behind every number, so the caseworker can decide with confidence. It’s a working demo modeled on Virginia’s SNAP program.', fact: 'Every decision cited',
+    id: 'caseflow', name: 'CaseFlow', line: 'AI reads the paperwork and a person decides.',
+    story: 'People applying for food assistance wait while a caseworker gets through the paperwork. CaseFlow reads the pay stubs, checks them against wage records, and shows the rule behind every number, so the caseworker can see how it got there. It’s a working demo modeled on Virginia’s SNAP program.', fact: 'Every decision cited',
     code: repo('caseflow'),
     scene: {
       picture: mercy, focus: .75, alt: 'A crowd in a town square being given bread, with a stitched thread leading from the basket to a man’s hands', credit: 'Master of Alkmaar, The Seven Works of Mercy',
@@ -47,8 +47,8 @@ export const projects = [
     cloth: '#d58198', ink: '#3f0a1e', thread: '#b85d78', pink: '#8c1746',
   },
   {
-    id: 'booknook', name: 'BookNook', line: 'A reading companion that helps books stay with you.',
-    story: 'BookNook helps you remember and understand the books you read. Keep them all in one place, then talk them through with an AI companion that asks thoughtful questions, the way a good book club would. When you’re ready, it suggests what to read next.', fact: '10,000+ books to explore',
+    id: 'booknook', name: 'BookNook', line: 'It helps you understand and remember what you read.',
+    story: 'BookNook keeps all your books in one place and gives you an AI companion to talk them through with. It asks thoughtful questions, the way a good book club would. When you’re ready for another book, it suggests one.', fact: '10,000+ books to explore',
     live: 'https://book-tracker-ivory.vercel.app/', code: repo('BookNook'),
     scene: {
       picture: reader, focus: 0, alt: 'A young woman in yellow reading, with a stitched thread rising from her book', credit: 'Fragonard, Young Girl Reading',
@@ -58,7 +58,7 @@ export const projects = [
   },
   {
     id: 'wildfire', name: 'Wildfire', line: 'Who needs to be warned first?',
-    story: 'When a wildfire starts, emergency managers have to answer that with very little to go on. This app looks at a fire’s first five hours and estimates how likely it is to threaten an evacuation zone over the next three days.', fact: '12 to 72 hours ahead',
+    story: 'When a wildfire starts, emergency managers have to decide that with very little to go on. This app looks at the fire’s first five hours and estimates how likely it is to threaten an evacuation zone over the next three days.', fact: '12 to 72 hours ahead',
     live: 'https://wildfire-evac-app.streamlit.app/', code: repo('wildfire-evac-app'),
     scene: {
       picture: turner, focus: .2, alt: 'Fire lighting up the sky over a river while crowds watch from the bank, with a stitched line between them', credit: 'Turner, Burning of the Houses of Lords and Commons',
@@ -67,8 +67,8 @@ export const projects = [
     cloth: '#a44a61', ink: '#fff0ea', thread: '#c9788b', pink: '#ffc9d6',
   },
   {
-    id: 'steve', name: 'Steve', line: 'Feed him a syllabus. He’ll plan your semester.',
-    story: 'Steve is a robot with a big appetite. Give him your syllabus, and he finds the assignments, exams and deadlines. Then he turns them into a calendar that syncs with Google or Outlook.', fact: '~90%+ extraction accuracy',
+    id: 'steve', name: 'Steve', line: 'Feed him a syllabus and he’ll plan your semester.',
+    story: 'Steve is a robot with a big appetite. Give him your syllabus and he’ll find the assignments, exams and deadlines, then put them in a calendar that syncs with Google or Outlook.', fact: 'About 90% accurate',
     live: 'https://study-buddy-steve.vercel.app/', code: repo('StudyBuddySteve'),
     scene: {
       picture: astronomer, focus: .35, alt: 'A scholar reaching for a globe, with a stitched thread leading to it from his open book', credit: 'Vermeer, The Astronomer',
@@ -79,9 +79,9 @@ export const projects = [
 ];
 
 export const jobs = [
-  { org: 'Oscar', number: '37%', what: 'more people at the student scholarship expo, on a platform for 25,000+ undergraduates', also: 'Led the redesign of how the research platform is organized.', role: 'Website Specialist', when: 'Nov 2025 to now' },
-  { org: 'Verizon', number: '95%', what: 'system reliability, leading a team of 8 through Project Falcon', also: 'Cut latency 40% on a pipeline of 2,000+ images.', role: 'AI Tech Fellow', when: 'May to Dec 2025' },
-  { org: 'Ultatel', number: '30%', what: 'fewer errors when new versions went live, thanks to better testing and code reviews', also: 'Built 5+ new features, and engagement rose 17%.', role: 'Software Engineering Intern', when: 'May to Aug 2024' },
+  { org: 'Oscar', number: '37%', what: 'more people at the student scholarship expo after I launched its landing page', also: 'Led the redesign of a research site used by 25,000+ undergraduates.', role: 'Website Specialist', when: 'Nov 2025 to now' },
+  { org: 'Verizon', number: '95%', what: 'reliability on Project Falcon, where I led a team of 8', also: 'Cut latency by 40% on a pipeline that processed 2,000+ images.', role: 'AI Tech Fellow', when: 'May to Dec 2025' },
+  { org: 'Ultatel', number: '30%', what: 'fewer errors when new versions went live, after better testing and code reviews', also: 'Built 5+ new features and rebuilt parts of the interface, which raised engagement by 17%.', role: 'Software Engineering Intern', when: 'May to Aug 2024' },
 ];
 
 export const study = [

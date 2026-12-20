@@ -154,7 +154,7 @@ const Angelou = () => (
 
 const Work = () => (
   <section id="work">
-    <div className="chapter"><h2>Previous <i>work</i></h2><p>Five things I’ve made, and the story behind each one.</p></div>
+    <div className="chapter"><h2>Previous <i>work</i></h2><p>Five things I’ve made and what they’re for.</p></div>
     {projects.map((p, i) => <Fragment key={p.id}>{i === 3 && <Angelou />}<Project project={p} index={i} /></Fragment>)}
   </section>
 );
