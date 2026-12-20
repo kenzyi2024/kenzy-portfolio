@@ -35,7 +35,8 @@ export const sprays = {
     const r = await rose();
     return (c, w, h) => {
       if (small()) { plant(c, r, w * .93, h * 1.04, h * .23, { rot: .12 }); plant(c, r, w * .3, h * 1.1, h * .19, { flip: -1, rot: -.2 }); return; }
-      plant(c, r, w * .275, h * 1.07, h * .56, { flip: -1, rot: -.1 }); plant(c, r, w * .915, h * 1.03, h * .9, { rot: .07 }); plant(c, r, w * .69, h * 1.14, h * .4, { rot: .2 });
+      const tall = Math.min(h, w * .6); // in squarer windows the width sets the size, so the roses never reach the words
+      plant(c, r, w * (h > w ? .2 : .275), h + tall * .07, tall * .56, { flip: -1, rot: -.1 }); plant(c, r, w * .915, h + tall * .03, tall * .9, { rot: .07 }); if (h < w) plant(c, r, w * .69, h + tall * .14, tall * .4, { rot: .2 });
     };
   },
 };
