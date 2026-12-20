@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useRef, useState } from 'react';
+import Cursor from './Cursor';
 import Stitch from './Stitch';
 import useScroll from './lib/useScroll';
 import { still } from './lib/stitch';
@@ -183,6 +184,7 @@ export default function App() {
       <Hero />
       <main><Belief /><About /><Work /><Grown /><Hands /></main>
       <Contact />
+      <Cursor />
     </>
   );
 }
