@@ -29,12 +29,14 @@ export const ibrahim = { cell: big, color: CREAM, hot: BLUSH, speed: 1900, prepa
 export const sayHello = { cell: big, color: CREAM, hot: '#3f0a1e', prepare: lettered(setLine('Say hello', ROMAN, { size: .95, base: .74, align: 'center', weight: .006 })) };
 export const employer = name => ({ cell: size(3, () => Math.max(4, innerWidth / 330)), color: WINE, hot: ROSE, speed: 1500, prepare: lettered(line(name, ROMAN, { weight: .016, pad: .015 })) });
 
-// Lines stitched over a picture. Each is a list of [x, y] points, as shares of the canvas.
-export const marks = (lines, color = '#b02f5c') => ({
+// Lines from lib/shapes.js stitched over a picture. A phone card is narrower than the picture and crops it,
+// so with `focus` the lines shift along with the part that is still in view.
+export const marks = (lines, color = '#b02f5c', focus) => ({
   cell: size(3.4, () => Math.max(4, innerWidth / 260)), color, hot: BLUSH, speed: 1900, cut: .4,
   prepare: async () => (c, w, h) => {
     c.strokeStyle = color; c.lineWidth = small() ? 4.2 : Math.max(5.5, innerWidth / 210); c.lineJoin = c.lineCap = 'round';
-    lines.forEach(line => { c.beginPath(); line.forEach(([x, y]) => c.lineTo(x * w, y * h)); c.stroke(); });
+    const wide = focus === undefined ? w : Math.max(w, h * 1.6), left = (w - wide) * (focus ?? 0);
+    lines.forEach(line => { c.beginPath(); line.forEach(([x, y]) => c.lineTo(left + x * wide, y * h)); c.stroke(); });
   },
 });
 

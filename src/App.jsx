@@ -82,10 +82,10 @@ const About = () => (
 
 // An old picture of what the project is about, with the project's part sewn over it
 function Scene({ scene: s, employer }) {
-  const marks = useMemo(() => cloths.marks(s.marks, s.thread), [s]);
+  const marks = useMemo(() => cloths.marks(s.marks, s.thread, s.focus), [s]);
   const name = useMemo(() => employer && cloths.employer(employer.name), [employer]);
   return (
-    <div className={`art scene${s.plate ? ' plated' : ''}`} data-cloth>
+    <div className={`scene${s.plate ? ' plated' : ''}`} data-cloth style={{ '--at': `${(s.focus ?? .5) * 100}% 50%` }}>
       <img src={s.picture} alt={s.alt} loading="lazy" />
       <div className="marks"><Stitch cloth={marks} /></div>
       {s.label && <p className="slip" style={s.spot}><b>{s.label[0]}</b>{s.label[1]}</p>}
@@ -137,12 +137,7 @@ function Project({ project: p, index }) {
         <i className="foot" ref={foot} />
       </div>
       <div className={`card${out ? ' out' : ''}`} ref={card}>
-        {p.scene ? <Scene scene={p.scene} employer={p.employer} /> : (
-          <div className="art" style={{ '--at': p.at }}>
-            <img src={p.painting} alt="" loading="lazy" />
-            <p className="tag">In a word, <i>{p.word}.</i></p>
-          </div>
-        )}
+        <Scene scene={p.scene} employer={p.employer} />
       </div>
     </article>
   );

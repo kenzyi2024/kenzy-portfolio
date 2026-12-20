@@ -51,6 +51,8 @@ Hosting notes are in [DEPLOY.md](DEPLOY.md).
 ---
 
 ### Credits
-* Paintings by Gustav Klimt (about 1905 to 1912) and botanical plates by Pierre-Joseph Redouté, all public domain, via Wikimedia Commons.
+* Gustav Klimt’s flowering meadow and botanical plates by Pierre-Joseph Redouté.
+* Project cards: John James Audubon’s osprey, the Master of Alkmaar’s *The Seven Works of Mercy* (1504), Jean-Honoré Fragonard’s *Young Girl Reading*, J. M. W. Turner’s *The Burning of the Houses of Lords and Commons* (about 1835) and Johannes Vermeer’s *The Astronomer* (1668).
+* All pictures are public domain, via Wikimedia Commons.
 * Icons: [Phosphor](https://phosphoricons.com), MIT License.
 * Libre Caslon: SIL Open Font License.
