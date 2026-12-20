@@ -31,8 +31,8 @@ export const projects = [
     story: 'Falcon is a vision model that finds birds and nests on cell towers and identifies the species. A dashboard shows the maintenance team which towers need a visit, and how sure it is of every sighting. Crews spend less time checking by hand, and they arrive knowing who’s living up there.', fact: '95% reliability',
     employer: { name: 'Verizon', lines: ['AI Tech Fellow, leading a team of 8.', 'It’s internal, so there’s no public view.'] },
     scene: {
-      picture: osprey, plate: true, alt: 'Audubon’s osprey carrying a fish, framed in cross-stitch', credit: 'Audubon’s osprey, with an example score',
-      marks: [box(.47, .07, .9, .9)], label: ['Osprey', '97% sure'], spot: { left: '33%', top: '13%' },
+      picture: osprey, plate: true, alt: 'Watercolour of an osprey standing on a rock, framed in cross-stitch', credit: 'Ferdinand von Wright, Osprey. Example score.',
+      marks: [box(.455, .05, .875, .94)], label: ['Osprey', '97% sure'], spot: { right: '4%', top: '13%' },
     },
     cloth: '#6b1232', ink: '#f7dbe2', thread: '#a44a61', pink: '#f2a7bb',
   },

@@ -52,7 +52,7 @@ Hosting notes are in [DEPLOY.md](DEPLOY.md).
 
 ### Credits
 * Gustav Klimt’s flowering meadow and botanical plates by Pierre-Joseph Redouté.
-* Project cards: John James Audubon’s osprey, the Master of Alkmaar’s *The Seven Works of Mercy* (1504), Jean-Honoré Fragonard’s *Young Girl Reading*, J. M. W. Turner’s *The Burning of the Houses of Lords and Commons* (about 1835) and Johannes Vermeer’s *The Astronomer* (1668).
+* Project cards: Ferdinand von Wright’s *Osprey* (Finnish National Gallery), the Master of Alkmaar’s *The Seven Works of Mercy* (1504), Jean-Honoré Fragonard’s *Young Girl Reading*, J. M. W. Turner’s *The Burning of the Houses of Lords and Commons* (about 1835) and Johannes Vermeer’s *The Astronomer* (1668).
 * All pictures are public domain, via Wikimedia Commons.
 * Icons: [Phosphor](https://phosphoricons.com), MIT License.
 * Libre Caslon: SIL Open Font License.
