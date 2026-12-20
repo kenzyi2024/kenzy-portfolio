@@ -91,7 +91,7 @@ function Project({ project: p, index }) {
     row.current.style.setProperty('--p', t * t * (3 - 2 * t));
   });
   return (
-    <article className="row" id={p.id} ref={row} style={{ '--bg': p.cloth, '--fg': p.ink }}>
+    <article className="row" id={p.id} ref={row} style={{ '--bg': p.cloth, '--fg': p.ink, '--pink': p.pink }}>
       <div className="sleeve paper" ref={sleeve} data-cloth>
         <div className="in paper" />
         <h3>{p.name}</h3>

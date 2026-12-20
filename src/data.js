@@ -24,30 +24,30 @@ const repo = name => `https://github.com/kenzyi2024/${name}`;
 // `employer` shows where it was made in place of the one-word description.
 export const projects = [
   {
-    id: 'falcon', name: 'Falcon', line: 'It finds the nests, so no one has to climb.',
-    story: 'Falcon is a vision model that looks for birds and nests on cell towers. It identifies the species, so the team knows which birds are protected, and no one has to risk a climb to find out.', fact: '95% reliability',
+    id: 'falcon', name: 'Falcon', line: 'It spots the nests, so crews know when to climb.',
+    story: 'Falcon is a vision model that finds birds and nests on cell towers and identifies the species. A dashboard alerts the maintenance team when a tower needs clearing, with a confidence score for every sighting.', fact: '95% reliability',
     employer: { name: 'Verizon', lines: ['AI Tech Fellow, leading a team of 8.', 'It’s internal, so there’s no public view.'] },
-    painting: meadow, at: '50% 88%', cloth: '#6b1232', ink: '#f7dbe2', thread: '#a44a61',
+    painting: meadow, at: '50% 88%', cloth: '#6b1232', ink: '#f7dbe2', thread: '#a44a61', pink: '#f2a7bb',
   },
   {
     id: 'caseflow', name: 'CaseFlow', line: 'AI reads the paperwork. A person makes the call.',
     story: 'Behind every food assistance application is someone waiting, and a caseworker deep in paperwork. CaseFlow reads the pay stubs, checks them against wage records, and shows the rule behind every number, so the caseworker can decide with confidence. It’s a working demo modeled on Virginia’s SNAP program.', fact: 'Every decision cited', word: 'accountable',
-    code: repo('caseflow'), painting: rosebushes, at: '30% 100%', cloth: '#d58198', ink: '#3f0a1e', thread: '#b85d78',
+    code: repo('caseflow'), painting: rosebushes, at: '30% 100%', cloth: '#d58198', ink: '#3f0a1e', thread: '#b85d78', pink: '#8c1746',
   },
   {
     id: 'booknook', name: 'BookNook', line: 'A reading companion that helps books stay with you.',
-    story: 'BookNook helps you remember and understand the books you read. Keep them all in one place, then talk them through with an AI companion that asks questions like a Socratic seminar. When you’re ready, it suggests what to read next.', fact: '~60% fewer API calls', word: 'cosy',
-    live: 'https://book-tracker-ivory.vercel.app/', code: repo('BookNook'), painting: sunflowers, at: '50% 22%', cloth: '#4b4c2c', ink: '#f5edda', thread: '#777a45',
+    story: 'BookNook helps you remember and understand the books you read. Keep them all in one place, then talk them through with an AI companion that asks thoughtful questions, the way a good book club would. When you’re ready, it suggests what to read next.', fact: '~60% fewer API calls', word: 'cosy',
+    live: 'https://book-tracker-ivory.vercel.app/', code: repo('BookNook'), painting: sunflowers, at: '50% 22%', cloth: '#4b4c2c', ink: '#f5edda', thread: '#777a45', pink: '#e79db1',
   },
   {
     id: 'wildfire', name: 'Wildfire', line: 'Who needs to be warned first?',
     story: 'When a wildfire starts, emergency managers have to answer that with very little to go on. This app looks at a fire’s first five hours and estimates how likely it is to threaten an evacuation zone over the next three days.', fact: '12 to 72 hours ahead', word: 'urgent',
-    live: 'https://wildfire-evac-app.streamlit.app/', code: repo('wildfire-evac-app'), painting: poppies, at: '50% 92%', cloth: '#a44a61', ink: '#fff0ea', thread: '#c9788b',
+    live: 'https://wildfire-evac-app.streamlit.app/', code: repo('wildfire-evac-app'), painting: poppies, at: '50% 92%', cloth: '#a44a61', ink: '#fff0ea', thread: '#c9788b', pink: '#ffc9d6',
   },
   {
     id: 'steve', name: 'Steve', line: 'Feed him a syllabus. He’ll plan your semester.',
-    story: 'Steve reads your syllabus and finds your assignments, exams and deadlines. Then he puts them on your calendar, so you can see the whole semester at a glance.', fact: '~90%+ extraction accuracy', word: 'helpful',
-    live: 'https://study-buddy-steve.vercel.app/', code: repo('StudyBuddySteve'), painting: orchard, at: '50% 62%', cloth: '#c3b588', ink: '#2b2815', thread: '#9a8d5c',
+    story: 'Steve is a robot with a big appetite. Give him your syllabus, and he finds the assignments, exams and deadlines. Then he turns them into a calendar that syncs with Google or Outlook.', fact: '~90%+ extraction accuracy', word: 'helpful',
+    live: 'https://study-buddy-steve.vercel.app/', code: repo('StudyBuddySteve'), painting: orchard, at: '50% 62%', cloth: '#c3b588', ink: '#2b2815', thread: '#9a8d5c', pink: '#a3305a',
   },
 ];
 
