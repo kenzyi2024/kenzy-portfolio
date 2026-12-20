@@ -2,20 +2,22 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/kenzyLogo.png" />
-    <link rel="apple-touch-icon" href="/kenzyLogo.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="/favicon-256.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Kenzy Ibrahim — Computer Science @ George Mason ('28). Full-stack & ML engineer. YOLOv8 vision systems, full-stack apps, and survival-analysis models." />
-    <meta name="theme-color" content="#222D26" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta name="description" content="Kenzy Ibrahim is a full-stack and machine learning engineer studying computer science at George Mason ('28). Projects, experience and résumé." />
+    <meta name="theme-color" content="#8c8832" />
+
+    <link rel="preload" href="/src/assets/fonts/libre-caslon-condensed-400-700-normal-latin-fb3f3411.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/assets/fonts/libre-caslon-condensed-400-700-italic-latin-c7684af4.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph -->
     <meta property="og:title" content="Kenzy Ibrahim | Software Engineer" />
     <meta property="og:description" content="Full-stack & ML engineer. CS @ George Mason '28. YOLOv8 vision, full-stack apps, and ML." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kenzyibrahim.com" />
-    <meta property="og:image" content="https://kenzyibrahim.com/og-image.png" />
+    <meta property="og:image" content="https://kenzyibrahim.com/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
 
@@ -23,18 +25,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Kenzy Ibrahim | Software Engineer" />
     <meta name="twitter:description" content="Full-stack & ML engineer. CS @ George Mason '28." />
-    <meta name="twitter:image" content="https://kenzyibrahim.com/og-image.png" />
+    <meta name="twitter:image" content="https://kenzyibrahim.com/og-image.jpg" />
 
     <title>Kenzy Ibrahim | Software Engineer</title>
-    <script>
-      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
-      })();
-    </script>
   </head>
   <body>
     <div id="root"></div>

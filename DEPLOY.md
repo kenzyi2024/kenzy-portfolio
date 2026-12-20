@@ -36,7 +36,7 @@ vercel --prod   # promote to production
    - `www` → **CNAME** `cname.vercel-dns.com`.
 3. Vercel provisions HTTPS automatically once DNS resolves.
 
-> The Open Graph tags in `index.html` use absolute URLs (`https://kenzyibrahim.com/og-image.png`). If you deploy under a different domain, update those `og:image` / `og:url` / `twitter:image` URLs so link previews render.
+> The Open Graph tags in `index.html` use absolute URLs (`https://kenzyibrahim.com/og-image.jpg`). If you deploy under a different domain, update those `og:image` / `og:url` / `twitter:image` URLs so link previews render.
 
 ## Contact form in production
 
