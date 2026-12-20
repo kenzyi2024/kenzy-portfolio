@@ -72,7 +72,6 @@ const About = () => (
     <div>
       <p className="say">I study computer science at George Mason and build software people actually use.</p>
       <p>My roots are in design. I care how things feel as much as whether they work.</p>
-      <p>And I believe everything we make should carry a story: one that opens like a first page, keeps you wondering through the middle, and leaves you somewhere softer than where it found you.</p>
     </div>
     <ul className="study">
       {study.map(s => <li key={s.name}><b>{s.name}</b>{s.where}<br /><i>{s.when}</i></li>)}

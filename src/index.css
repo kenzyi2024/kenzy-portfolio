@@ -5,7 +5,7 @@
 @font-face{font-family:'Libre Caslon Text';font-style:italic;font-weight:400;font-display:swap;src:url('./assets/fonts/libre-caslon-text-400-italic-latin-f9fcb1b0.woff2') format('woff2')}
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}
 body{overflow-x:clip;-webkit-font-smoothing:antialiased}
 ul,ol{list-style:none} h1,h2,h3{font-weight:400;font-synthesis:none} a{color:inherit} img{max-width:100%;display:block}
