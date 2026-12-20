@@ -80,6 +80,27 @@ const About = () => (
   </section>
 );
 
+// An old picture of what the project is about, with the project's part sewn over it
+function Scene({ scene: s, employer }) {
+  const marks = useMemo(() => cloths.marks(s.marks, s.thread), [s]);
+  const name = useMemo(() => employer && cloths.employer(employer.name), [employer]);
+  return (
+    <div className={`art scene${s.plate ? ' plated' : ''}`} data-cloth>
+      <img src={s.picture} alt={s.alt} loading="lazy" />
+      <div className="marks"><Stitch cloth={marks} /></div>
+      {s.label && <p className="slip" style={s.spot}><b>{s.label[0]}</b>{s.label[1]}</p>}
+      {employer && (
+        <div className="slip made">
+          <p>Built at</p>
+          <Stitch cloth={name} label={employer.name} />
+          <p>{employer.lines[0]}<br />{employer.lines[1]}</p>
+        </div>
+      )}
+      <p className="credit">{s.credit}</p>
+    </div>
+  );
+}
+
 // A paper sleeve; its painting slides out with the scroll. On a phone it slides out once, as a single
 // transition the browser can run by itself, because following a thumb frame by frame stutters on iOS.
 const phone = matchMedia('(max-width: 800px)');
@@ -87,7 +108,6 @@ function Project({ project: p, index }) {
   const row = useRef(null), card = useRef(null), foot = useRef(null);
   const [out, setOut] = useState(still);
   const border = useMemo(() => cloths.border(p.thread, index), [p.thread, index]);
-  const employer = useMemo(() => p.employer && cloths.employer(p.employer.name), [p.employer]);
   useScroll(() => {
     if (phone.matches) return;
     const h = window.innerHeight, t = still ? 1 : clamp((h * .92 - row.current.getBoundingClientRect().top) / (h * .72));
@@ -117,16 +137,12 @@ function Project({ project: p, index }) {
         <i className="foot" ref={foot} />
       </div>
       <div className={`card${out ? ' out' : ''}`} ref={card}>
-        <div className="art" style={{ '--at': p.at }}>
-          <img src={p.painting} alt="" loading="lazy" />
-          {employer ? (
-            <div className="tag vz" data-cloth>
-              <p>Built at</p>
-              <Stitch cloth={employer} label={p.employer.name} />
-              <p>{p.employer.lines[0]}<br />{p.employer.lines[1]}</p>
-            </div>
-          ) : <p className="tag">In a word, <i>{p.word}.</i></p>}
-        </div>
+        {p.scene ? <Scene scene={p.scene} employer={p.employer} /> : (
+          <div className="art" style={{ '--at': p.at }}>
+            <img src={p.painting} alt="" loading="lazy" />
+            <p className="tag">In a word, <i>{p.word}.</i></p>
+          </div>
+        )}
       </div>
     </article>
   );

@@ -29,6 +29,15 @@ export const ibrahim = { cell: big, color: CREAM, hot: BLUSH, speed: 1900, prepa
 export const sayHello = { cell: big, color: CREAM, hot: '#3f0a1e', prepare: lettered(setLine('Say hello', ROMAN, { size: .95, base: .74, align: 'center', weight: .006 })) };
 export const employer = name => ({ cell: size(3, () => Math.max(4, innerWidth / 330)), color: WINE, hot: ROSE, speed: 1500, prepare: lettered(line(name, ROMAN, { weight: .016, pad: .015 })) });
 
+// Lines stitched over a picture. Each is a list of [x, y] points, as shares of the canvas.
+export const marks = (lines, color = '#b02f5c') => ({
+  cell: size(3.4, () => Math.max(4, innerWidth / 260)), color, hot: BLUSH, speed: 1900, cut: .4,
+  prepare: async () => (c, w, h) => {
+    c.strokeStyle = color; c.lineWidth = small() ? 4.2 : Math.max(5.5, innerWidth / 210); c.lineJoin = c.lineCap = 'round';
+    lines.forEach(line => { c.beginPath(); line.forEach(([x, y]) => c.lineTo(x * w, y * h)); c.stroke(); });
+  },
+});
+
 export const sprays = {
   cell: big, color: CREAM, hot: BLUSH, order: 'up', speed: 2600, cut: .42,
   prepare: async () => {
