@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import Cursor from './Cursor';
 import Stitch from './Stitch';
 import useScroll from './lib/useScroll';
@@ -80,20 +80,30 @@ const About = () => (
   </section>
 );
 
-// A paper sleeve; its painting slides out with the scroll
+// A paper sleeve; its painting slides out with the scroll. On a phone it slides out once, as a single
+// transition the browser can run by itself, because following a thumb frame by frame stutters on iOS.
+const phone = matchMedia('(max-width: 800px)');
 function Project({ project: p, index }) {
-  const row = useRef(null), sleeve = useRef(null);
+  const row = useRef(null), card = useRef(null), foot = useRef(null);
+  const [out, setOut] = useState(still);
   const border = useMemo(() => cloths.border(p.thread, index), [p.thread, index]);
   const employer = useMemo(() => p.employer && cloths.employer(p.employer.name), [p.employer]);
   useScroll(() => {
-    const h = window.innerHeight, top = row.current.getBoundingClientRect().top;
-    // On a phone the card waits below the sleeve, so it only starts once the sleeve's foot is in view
-    const t = still ? 1 : window.innerWidth <= 800 ? clamp((h * .94 - top - sleeve.current.offsetHeight) / (h * .56)) : clamp((h * .92 - top) / (h * .72));
-    row.current.style.setProperty('--p', t * t * (3 - 2 * t));
+    if (phone.matches) return;
+    const h = window.innerHeight, t = still ? 1 : clamp((h * .92 - row.current.getBoundingClientRect().top) / (h * .72));
+    card.current.style.setProperty('--p', t * t * (3 - 2 * t));
   });
+  // The card waits below the sleeve on a phone, so it starts once the sleeve's foot is in view
+  useEffect(() => {
+    if (still) return;
+    // the tall top margin counts every sleeve already scrolled past, however fast the flick
+    const io = new IntersectionObserver(e => setOut(e.at(-1).isIntersecting), { rootMargin: '1000000px 0px -8% 0px' });
+    io.observe(foot.current);
+    return () => io.disconnect();
+  }, []);
   return (
     <article className="row" id={p.id} ref={row} style={{ '--bg': p.cloth, '--fg': p.ink, '--pink': p.pink }}>
-      <div className="sleeve paper" ref={sleeve} data-cloth>
+      <div className="sleeve paper" data-cloth>
         <div className="in paper" />
         <h3>{p.name}</h3>
         <p className="hook">{p.line}</p>
@@ -104,8 +114,9 @@ function Project({ project: p, index }) {
           {p.code && <a href={p.code} {...away}>See the code<span className="sr"> for {p.name}</span></a>}
         </div>
         <div className="flora"><Stitch cloth={border} /></div>
+        <i className="foot" ref={foot} />
       </div>
-      <div className="card">
+      <div className={`card${out ? ' out' : ''}`} ref={card}>
         <div className="art" style={{ '--at': p.at }}>
           <img src={p.painting} alt="" loading="lazy" />
           {employer ? (

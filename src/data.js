@@ -8,6 +8,7 @@ import volleyball from './assets/icons/volleyball-fill.svg?raw';
 import cookie from './assets/icons/cookie-fill.svg?raw';
 import book from './assets/icons/book-open-fill.svg?raw';
 import pen from './assets/icons/pen-nib-fill.svg?raw';
+import camera from './assets/icons/camera-fill.svg?raw';
 import heart from './assets/icons/hand-heart-fill.svg?raw';
 
 export const me = {
@@ -25,7 +26,7 @@ const repo = name => `https://github.com/kenzyi2024/${name}`;
 export const projects = [
   {
     id: 'falcon', name: 'Falcon', line: 'It spots the nests, so crews know when to climb.',
-    story: 'Falcon is a vision model that finds birds and nests on cell towers and identifies the species. A dashboard alerts the maintenance team when a tower needs clearing, with a confidence score for every sighting.', fact: '95% reliability',
+    story: 'Falcon is a vision model that finds birds and nests on cell towers and identifies the species. A dashboard shows the maintenance team which towers need a visit, and how sure it is of every sighting. Crews spend less time checking by hand, and they arrive knowing who’s living up there.', fact: '95% reliability',
     employer: { name: 'Verizon', lines: ['AI Tech Fellow, leading a team of 8.', 'It’s internal, so there’s no public view.'] },
     painting: meadow, at: '50% 88%', cloth: '#6b1232', ink: '#f7dbe2', thread: '#a44a61', pink: '#f2a7bb',
   },
@@ -36,7 +37,7 @@ export const projects = [
   },
   {
     id: 'booknook', name: 'BookNook', line: 'A reading companion that helps books stay with you.',
-    story: 'BookNook helps you remember and understand the books you read. Keep them all in one place, then talk them through with an AI companion that asks thoughtful questions, the way a good book club would. When you’re ready, it suggests what to read next.', fact: '~60% fewer API calls', word: 'cosy',
+    story: 'BookNook helps you remember and understand the books you read. Keep them all in one place, then talk them through with an AI companion that asks thoughtful questions, the way a good book club would. When you’re ready, it suggests what to read next.', fact: '10,000+ books to explore', word: 'cosy',
     live: 'https://book-tracker-ivory.vercel.app/', code: repo('BookNook'), painting: sunflowers, at: '50% 22%', cloth: '#4b4c2c', ink: '#f5edda', thread: '#777a45', pink: '#e79db1',
   },
   {
@@ -54,7 +55,7 @@ export const projects = [
 export const jobs = [
   { org: 'Oscar', number: '37%', what: 'more people at the student scholarship expo, on a platform for 25,000+ undergraduates', also: 'Led the redesign of how the research platform is organized.', role: 'Website Specialist', when: 'Nov 2025 to now' },
   { org: 'Verizon', number: '95%', what: 'system reliability, leading a team of 8 through Project Falcon', also: 'Cut latency 40% on a pipeline of 2,000+ images.', role: 'AI Tech Fellow', when: 'May to Dec 2025' },
-  { org: 'Ultatel', number: '25%', what: 'higher retention after 5+ new features and a redesigned UI', also: 'Engagement rose 17% too.', role: 'Software Engineering Intern', when: 'May to Aug 2024' },
+  { org: 'Ultatel', number: '30%', what: 'fewer errors when new versions went live, thanks to better testing and code reviews', also: 'Built 5+ new features, and engagement rose 17%.', role: 'Software Engineering Intern', when: 'May to Aug 2024' },
 ];
 
 export const study = [
@@ -71,5 +72,5 @@ export const skills = [
 
 export const loves = [
   { name: 'Volleyball', icon: volleyball }, { name: 'Baking', icon: cookie }, { name: 'Reading', icon: book },
-  { name: 'Design', icon: pen }, { name: 'Volunteering', icon: heart },
+  { name: 'Design', icon: pen }, { name: 'Photography', icon: camera }, { name: 'Volunteering', icon: heart },
 ];
